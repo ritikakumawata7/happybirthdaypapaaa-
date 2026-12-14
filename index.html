@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Papa, with love from Dolphin</title>
+<style>
+*{box-sizing:border-box} :root{--pink:#f7c9dc;--hot:#c33f7b;--ink:#70445c;--paper:#fffaf2}
+body{margin:0;min-height:100vh;background:#f9e7ee;color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;justify-content:center;align-items:center;padding:16px}
+.phone{width:min(100%,390px);min-height:min(790px,calc(100vh - 32px));height:790px;max-height:calc(100vh - 32px);position:relative;overflow:hidden;border-radius:5px;background:linear-gradient(180deg,#fce8ed 0%,#f4b9d1 62%,#e99cbd 100%);box-shadow:0 15px 50px #9c567344;display:flex;flex-direction:column}
+.top{height:54px;display:flex;align-items:center;justify-content:space-between;padding:12px 15px;position:relative;z-index:2}
+.pill{border:0;background:#fff8f4;color:#87435f;border-radius:30px;padding:9px 14px;font:13px Arial;box-shadow:0 3px 10px #8f4a6420}
+.sound{width:36px;height:36px;border:0;border-radius:50%;background:#fff8f4;color:#87435f;font-size:17px}
+.page{display:none;flex:1;padding:92px 22px 98px;text-align:center;position:relative;overflow:auto}
+.page.active{display:flex;flex-direction:column;align-items:center}
+.page:before,.page:after{position:absolute;z-index:0;pointer-events:none;font-size:27px;opacity:.62;filter:drop-shadow(0 2px 2px #99516b22)}
+.page:before{content:"🐻";top:8px;left:8px;transform:rotate(-12deg)}
+.page:after{content:"🐰";right:8px;bottom:8px;transform:rotate(10deg)}
+.page>*{position:relative;z-index:1}
+.page .heart{z-index:0}
+
+
+#photos .photo-card img{height:125px}
+
+
+.corner-photo{
+  position:absolute;width:clamp(48px,16vw,66px);height:clamp(58px,19vw,78px);
+  object-fit:cover;padding:4px 4px 11px;background:#fffaf2;
+  box-shadow:0 4px 12px #75445a45;border:1px solid #f1d9e2;
+  z-index:0;pointer-events:none;border-radius:2px;opacity:.96;
+}
+
+h1{font-size:36px;color:#b83d75;margin:25px 0 12px;font-style:italic;line-height:1.15}
+h2{font-size:25px;color:#9e4770;font-style:italic;margin:20px 0}
+p{font-size:16px;line-height:1.65}
+.small{font:13px Arial;letter-spacing:1px;color:#a45b7d}
+.home-art{font-size:80px;margin:38px 0 14px;filter:drop-shadow(0 7px 7px #9d527333)}
+.mainbtn{border:0;border-radius:30px;padding:13px 24px;background:#bd3977;color:white;font:15px Arial;box-shadow:0 5px 12px #9e3f702e;margin:10px}
+.linkbtn{border:1px solid #e5a8c1;border-radius:30px;padding:11px 18px;background:#fff7f5;color:#9e4770;font:14px Arial;margin:6px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:20px}
+.menu button{min-height:112px;border:1px solid #f2ccda;border-radius:16px;background:#fff8f4;color:#98506f;font-size:16px;box-shadow:0 5px 14px #a14b6b16}
+.menu span{display:block;font-size:34px;margin-bottom:8px}
+.balloons{display:grid;grid-template-columns:1fr 1fr;gap:35px 24px;width:82%;margin:45px auto 28px}
+.balloon{width:92px;height:112px;margin:auto;border:0;border-radius:50% 50% 47% 47%;position:relative;color:#fff;font-size:25px;box-shadow:inset -9px -9px 15px #00000012, inset 7px 7px 12px #ffffff55;transition:.3s}
+.balloon:after{content:"";position:absolute;bottom:-10px;left:43px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:12px solid currentColor;filter:brightness(.9)}
+.balloon:before{content:"";position:absolute;bottom:-52px;left:47px;height:43px;border-left:1px solid #b68a9c}
+.balloon:nth-child(1){background:#f3a6c5;color:#f3a6c5}.balloon:nth-child(2){background:#b7d9c8;color:#b7d9c8}.balloon:nth-child(3){background:#c7b8e8;color:#c7b8e8}.balloon:nth-child(4){background:#a9d5e7;color:#a9d5e7}
+.balloon b{color:#fff;font-weight:normal}.balloon.gone{opacity:0;transform:scale(.1) translateY(-100px);pointer-events:none}
+#balloonMsg{min-height:44px;color:#a33770;font-size:17px;font-style:italic}
+.cake{font-size:110px;margin:55px 0 20px;filter:drop-shadow(0 7px 6px #99516b25)}
+.bouquet{font-size:115px;margin:65px 0 25px;filter:drop-shadow(0 8px 6px #99516b25)}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;width:100%;margin:18px 0}
+.photo-card{background:#fffaf2;padding:8px 8px 20px;border-radius:5px;box-shadow:0 5px 13px #99516b26;transform:rotate(-1.5deg)}
+.photo-card:nth-child(even){transform:rotate(1.5deg)}
+.photo-card img{display:block;width:100%;height:145px;object-fit:cover;background:#f4d9e4;border-radius:3px}
+.photo-card span{display:block;font:12px Georgia,serif;color:#9b5575;margin-top:9px}
+.lettercard{background:var(--paper);border:1px solid #e9d9c9;border-radius:9px;box-shadow:0 9px 22px #99516b2b;width:100%;padding:24px 22px;text-align:left;position:relative;margin:12px 0 20px}
+.lettercard:before{content:"";position:absolute;inset:7px;border:1px solid #eadccf;border-radius:5px;pointer-events:none}
+.lettercard p{font-style:italic;font-size:16px;line-height:1.7;margin:8px 0 15px;position:relative}
+.lettercard .from{color:#b43b76;font-weight:bold;font-size:18px}
+.sticker{position:absolute;right:18px;bottom:10px;font-size:25px}
+.heart{position:absolute;color:#ed8db4;opacity:.5;font-size:24px;pointer-events:none}
+.bottom{height:24px;flex-shrink:0;text-align:center;color:#fff8f5;font:11px Arial;letter-spacing:2px;padding-bottom:7px}
+footer{margin-top:auto;padding:12px;font-size:14px;color:#9c4b71}
+@media(max-height:700px){.phone{height:calc(100vh - 20px);min-height:0}.home-art{margin:18px 0 8px}.balloons{margin:22px auto}.cake,.bouquet{margin:25px 0 10px}.lettercard{padding:15px}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <button class="pill" id="back" onclick="goBack()" style="visibility:hidden">‹ Back</button>
+    <button class="sound" onclick="toggleSong()" title="Play or pause song">♫</button>
+  </div>
+
+  <main class="page active" id="home">
+    <span class="heart" style="top:55px;left:27px">♡</span><span class="heart" style="top:110px;right:28px">♡</span>
+    <div class="small">A LITTLE SURPRISE FOR YOU</div>
+    <div class="home-art">💌</div>
+    <h1>Happy Birthday,<br>Papa!</h1>
+    <p>Made with love, just for you.<br>From your Dolphin 🐬</p>
+    <button class="mainbtn" onclick="show('menu')">Open your surprise ♡</button>
+    <footer>Lots of love, Dolphin</footer>
+  </main>
+
+  <main class="page" id="menu">
+    <div class="small">YOUR SPECIAL DAY</div>
+    <h1>A little birthday surprise</h1>
+    <p>I made a few little things for you.<br>Tap and enjoy!</p>
+    <div class="menu">
+      <button onclick="show('balloons')"><span>🎈</span>Pop the balloons</button>
+      <button onclick="show('cake')"><span>🎂</span>Make a wish</button>
+      <button onclick="show('flowers')"><span>💐</span>A little gift</button>
+      <button onclick="show('photos')"><span>📸</span>Our memories</button>
+      <button onclick="show('letter')"><span>💌</span>My letter to you</button>
+    </div>
+    <footer>Especially for Papa — Dolphin ♡</footer>
+  </main>
+
+  <main class="page" id="balloons">
+    <div class="small">A LITTLE GAME</div>
+    <h2>Pop all 4 balloons!</h2>
+    <p>Tap each balloon to find a little wish.</p>
+    <div class="balloons">
+      <button class="balloon" onclick="pop(this,'Wishing you good health and lots of happiness!')"><b>♡</b></button>
+      <button class="balloon" onclick="pop(this,'Thank you for always being there for me!')"><b>♡</b></button>
+      <button class="balloon" onclick="pop(this,'You make our family so special!')"><b>♡</b></button>
+      <button class="balloon" onclick="pop(this,'I love you so much, Papa!')"><b>♡</b></button>
+    </div>
+    <div id="balloonMsg">Your wishes are waiting…</div>
+    <button class="linkbtn" onclick="resetBalloons()">Play again</button>
+  </main>
+
+  <main class="page" id="cake">
+    <div class="small">MAKE A WISH, PAPA</div>
+    <h1>It's your day!</h1>
+    <div class="cake">🎂</div>
+    <p>Close your eyes, make a wish<br>and have the best birthday!</p>
+    <button class="mainbtn" onclick="document.getElementById('wish').textContent='May all your wishes come true. Happy Birthday, Papa! ❤️'">Make a wish ✨</button>
+    <p id="wish"></p>
+  </main>
+
+  <main class="page" id="flowers">
+    <div class="small">A LITTLE GIFT FOR YOU</div>
+    <h1>For my Papa</h1>
+    <div class="bouquet">💐</div>
+    <p>A bunch of flowers for the person<br>who deserves all the happiness.</p>
+    <p style="color:#a83d75;font-style:italic">Thank you for being you. ❤️</p>
+  </main>
+
+  <main class="page" id="photos">
+    <div class="small">OUR LITTLE MOMENTS</div>
+    <h2>Our Memories 📸</h2>
+    <p>Some moments with you that I want to keep forever.</p>
+    <div class="photo-grid">
+      <div class="photo-card"><img src="papa5.jpg" alt="Memory 1"><span>A memory to keep ♡</span></div>
+      <div class="photo-card"><img src="papa6.jpg" alt="Memory 2"><span>One of my favourites</span></div>
+      <div class="photo-card"><img src="papa7.jpg" alt="Memory 3"><span>Good times together</span></div>
+      <div class="photo-card"><img src="papa8.jpg" alt="Memory 4"><span>Always special</span></div>
+      <div class="photo-card"><img src="papa9.jpg" alt="Memory 5"><span>Family moments</span></div>
+      <div class="photo-card"><img src="papa10.jpg" alt="Memory 6"><span>More memories to come</span></div>
+    </div>
+    <p style="font-style:italic">I love these moments with you, Papa. — Dolphin 🐬</p>
+  </main>
+
+  <main class="page" id="letter">
+    <div class="small">SOMETHING FROM MY HEART</div>
+    <h2>A Message From My Heart</h2>
+    <div class="lettercard">
+      <p>Dear Papa,</p>
+      <p>Happy Birthday! ❤️</p>
+      <p>Thank you for everything you do for me and for our family. Thank you for supporting me, guiding me and always trying to make things better for us.</p>
+      <p>I know I don't say it every day, but I am really lucky to have you. I may not always listen to you (okay, sometimes I do 😅), but I love you a lot.</p>
+      <p>I hope this year brings you lots of happiness, good health and all the things you wish for. Keep smiling and stay happy always.</p>
+      <p class="from">Love you, Papa! ❤️<br>Your Dolphin 🐬</p>
+      <span class="sticker">🐻💗</span>
+    </div>
+    <p style="font-style:italic">Made with all my love,<br><b>Dolphin</b></p>
+  </main>
+  <div class="bottom">♡ &nbsp; MADE WITH LOVE &nbsp; ♡</div>
+</div>
+<audio id="song" loop><source src="papaa.mp3" type="audio/mpeg"></audio>
+<script>
+let current='home',previous=[];
+
+function addCornerPhotos(){
+  const pageIds = ['home','menu','balloons','cake','flowers','photos','letter'];
+  pageIds.forEach((pageId) => {
+    const page = document.getElementById(pageId);
+    // Four different snapshots per page, scattered around the edges.
+    // Each gets a fresh filename and a slightly different random position/tilt.
+    const zones = [
+      {vertical:'top', horizontal:'left'},
+      {vertical:'top', horizontal:'right'},
+      {vertical:'bottom', horizontal:'left'},
+      {vertical:'bottom', horizontal:'right'}
+    ].sort(() => Math.random() - 0.5);
+    // Pick four different photos for this page from the ten-photo collection.
+    const photoChoices = Array.from({length: 10}, (_, i) => i + 1)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 4);
+    zones.forEach((zone, index) => {
+      const img = document.createElement('img');
+      img.src = 'papa' + photoChoices[index] + '.jpg';
+      img.alt = 'Papa memory';
+      img.className = 'corner-photo';
+      const edgeOffset = 7 + Math.random() * 28;
+      img.style[zone.vertical] = edgeOffset + 'px';
+      img.style[zone.horizontal] = (7 + Math.random() * 25) + 'px';
+      // Vary size and rotation so the scrapbook layout changes on every reload.
+      const rotation = (Math.random() * 18 - 9).toFixed(1);
+      img.style.transform = `rotate(${rotation}deg)`;
+      if (Math.random() > 0.55) img.style.width = '58px';
+      page.appendChild(img);
+    });
+  });
+}
+
+function show(id){previous.push(current);document.getElementById(current).classList.remove('active');current=id;document.getElementById(id).classList.add('active');document.getElementById('back').style.visibility=id==='home'?'hidden':'visible';}
+function goBack(){if(!previous.length)return;document.getElementById(current).classList.remove('active');current=previous.pop();document.getElementById(current).classList.add('active');document.getElementById('back').style.visibility=current==='home'?'hidden':'visible';}
+function pop(el,msg){el.classList.add('gone');document.getElementById('balloonMsg').textContent=msg;if(document.querySelectorAll('.balloon:not(.gone)').length===0){setTimeout(()=>document.getElementById('balloonMsg').textContent='You popped them all! Lots of love, Papa! ❤️',500);}}
+function resetBalloons(){document.querySelectorAll('.balloon').forEach(b=>b.classList.remove('gone'));document.getElementById('balloonMsg').textContent='Your wishes are waiting…';}
+function toggleSong(){let a=document.getElementById('song');if(a.paused)a.play().catch(()=>alert('Please check that papaa.mp3 is in the same folder as this website.'));else a.pause();}
+window.addEventListener('DOMContentLoaded', addCornerPhotos);
+</script>
+</body>
+</html>
